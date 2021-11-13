@@ -2,7 +2,7 @@
 Not making use of virtual machines, I use Azure Container Instances.
 
 The advantage is that I build the container/server  on the local machine, test it and then deploy it.
-(The project is to have a wireguard server deployed on the fly - also thinking of flash forum).
+(The project is to have a wireguard server deployed on the fly - also thinking of flash Discourse forum).
 
 
 Cloud: 
