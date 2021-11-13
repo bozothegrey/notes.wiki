@@ -1,3 +1,5 @@
 Welcome to the notes wiki!
 
-Links to the sub-pages from here
+# Dockers containers deployed through Azure, on the fly !
+https://github.com/bozothegrey/notes/wiki/Docker-Containers-and-Azure-Container-Instances
+
