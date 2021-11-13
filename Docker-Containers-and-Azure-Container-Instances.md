@@ -5,25 +5,38 @@ The advantage is that I build the container/server  on the local machine, test i
 (The project is to have a wireguard server deployed on the fly - also thinking of flash forum).
 
 
-Cloud: Azure using Owner user (I thought about Digital Ocean)
-Local machine: Ubuntu (not root)
+Cloud: 
+* Azure using Owner user (I thought about Digital Ocean)
+* Local machine: Ubuntu (not root)
 
-I make use of both 
-- docker
-- az (Azure CLI)
+I make use of both command lines commands 
+* docker
+* az (Azure CLI)
 
-First struggle was to make sure that I could use docker without su privileges
-Best quick-start on docker which helps to sort out the privileges issues ?
+First struggle was to make sure that I could use docker without su privileges.
+The best quick-start guide on docker that I found is this
 https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-18-04l
+and it helped me to sort out the docker privilages issues too (I had to restart ubuntu).
+
+You should be able to perform
+* `az login` followed by `az acr login --name <container registry>`; and
+* `docker login <container registry>.azurecr.io`
+
+from your local machine, with your non-root user
+
+This guide by Docker on Docker/Azure integration doesnt seem to be update but I leave it here for future ref
+https://docs.docker.com/cloud/aci-integration/
 
 ## Create Resources.
 This should be reasonably straight forward
+
 ## Create a (container) registry
- A container registry is a box, part of your resources; you will push your containers into it.
-The Container Registry belongs to the Resources
+
+An Azure container registry (acr) is a box, part of your resources; you will push your containers into it.
+The Container Registry belongs to the Resources.
 My user is Owner of the registry.
 
-
+## Add containers to your registry
 Basic concepts:
 You need to tag your container with your registry name and with a version number using the command 
 `docker tag`
@@ -38,6 +51,9 @@ https://docs.microsoft.com/en-us/azure/container-registry/container-registry-get
 For steps 3. (deployment) you need more work which is not clearly explained in the tutorial
 
 ## Pre-Deployment boring stuff
+I think that the boring stuff are tasks usually performed in automation by the cloud services.
+Here I don't want to use VM, so I have to suck it and do it.
+
 ### Networking stuff
 Create a Virtual Network in the Resource group and DNS (I thin that these objects are generally created by default when you use Virtual Machines - here we need to create them ex ante as we are not using VM)
 Create a Private DNS Zone (not public!)
