@@ -18,9 +18,7 @@ The best quick-start guide on docker that I found is this
 https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-18-04l
 and it helped me to sort out the docker privilages issues too (I had to restart ubuntu).
 
-You should be able to perform
-* `az login` followed by `az acr login --name <container registry>`; and
-* `docker login <container registry>.azurecr.io`
+You should be able to login through `az login` 
 
 from your local machine, with your non-root user
 
@@ -37,6 +35,9 @@ The Container Registry belongs to the Resources.
 My user is Owner of the registry.
 You need to login and refer to your registry using its Server name.
 Something like `<your registry>.azurecr.io`
+You will need to login to your Container server through:
+* `az acr login --name <container registry>`; and
+* `docker login <container registry>.azurecr.io`
 
 ## Add containers to your registry
 Basic concepts:
