@@ -80,3 +80,7 @@ https://docs.microsoft.com/en-us/azure/container-instances/container-instances-t
 
 the command is:
 `az container create --resource-group <resource group> --name <app name> --image <acrLoginServer>/<app name>:<tag> --cpu 1 --memory 1 --registry-login-server <acrLoginServer> --registry-username <service-principal-ID> --registry-password <service-principal-password> --dns-name-label <just a prefix for the addresss> --ports 80`
+
+
+## Adding a volume to the Containers
+https://docs.microsoft.com/en-us/azure/container-instances/container-instances-volume-azure-files
