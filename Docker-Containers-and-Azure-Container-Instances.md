@@ -59,6 +59,8 @@ Create a Virtual Network in the Resource group and DNS (I thin that these object
 Create a Private DNS Zone (not public!)
 https://docs.microsoft.com/en-us/azure/container-registry/container-registry-private-link
 https://docs.microsoft.com/en-us/azure/dns/private-dns-getstarted-portal
+This will give you your server name (each application will be on <prefix>.<server name>
+You will specify the prefix on deployment
 ### Permissions (again!)
 create an application object and a service principal
 https://docs.microsoft.com/en-us/azure/active-directory/develop/howto-create-service-principal-portal
@@ -72,4 +74,5 @@ Still unclear why this job cannot be performed by the admin but needs to be dele
 Now you can to deploy the container, from the registry to the ACI
 https://docs.microsoft.com/en-us/azure/container-instances/container-instances-tutorial-deploy-app
 
-
+the command is:
+`az container create --resource-group <resource group> --name <app name> --image <acrLoginServer>/<app name>:<tag> --cpu 1 --memory 1 --registry-login-server <acrLoginServer> --registry-username <service-principal-ID> --registry-password <service-principal-password> --dns-name-label <just a prefix for the addresss> --ports 80`
