@@ -35,11 +35,13 @@ This should be reasonably straight forward
 An Azure container registry (acr) is a box, part of your resources; you will push your containers into it.
 The Container Registry belongs to the Resources.
 My user is Owner of the registry.
+You need to login and refer to your registry using its Server name.
+Something like `<your registry>.azurecr.io`
 
 ## Add containers to your registry
 Basic concepts:
-You need to tag your container with your registry name and with a version number using the command 
-`docker tag`
+You need to tag your container with your registry name and with a version number/tag using the command 
+`docker tag <image> <acr Server>/<image>`
 You push your containers with a command like:
 `docker push <my container registry>.azurecr.io/<namespace>/<container name>`
 When you looks into the Repositories of your container registry, you will see all the containers you pushed.
